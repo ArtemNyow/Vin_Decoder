@@ -1,75 +1,81 @@
-# React + TypeScript + Vite
+# VIN Decoder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Тестове завдання “VIN Decoder” — це вебзастосунок на React для розшифровки автомобільних VIN-кодів через відкритий API NHTSA. Він допомагає швидко отримати інформацію про транспортний засіб у зручному для перегляду форматі.
 
-Currently, two official plugins are available:
+## Що реалізовано
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- введення VIN-коду у форму з базовою валідацією;
+- відображення результатів розшифровки у табличному вигляді;
+- показ повідомлень від API у інтерфейсі;
+- збереження історії останніх 3 запитів з можливістю повторного використання;
+- перегляд списку змінних NHTSA з описами;
+- сторінка детальної інформації про конкретну змінну.
 
-## React Compiler
+## Технології
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- React Router
+- React Hook Form
+- Zod
+- TanStack Query
+- Axios
 
-## Expanding the ESLint configuration
+## Демо
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Репозиторій: https://github.com/ArtemNyow/Vin_Decoder
+- Розгорнутий застосунок: https://artemnyow.github.io/Vin_Decoder/
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Локальний запуск
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Клонувати репозиторій:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/ArtemNyow/Vin_Decoder.git
+cd Vin_Decoder
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Встановити залежності:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
+
+3. Запустити локальний dev-сервер:
+
+```bash
+npm run dev
+```
+
+4. Відкрити застосунок у браузері за адресою:
+
+```text
+http://localhost:5173
+```
+
+## Збірка для продакшену
+
+```bash
+npm run build
+```
+
+Після збірки готові файли будуть доступні у папці dist.
+
+## Вимоги до валідації VIN
+
+Форма підтримує мінімальну валідацію:
+
+- поле не може бути порожнім;
+- довжина VIN не повинна перевищувати 17 символів;
+- допускаються лише допустимі символи VIN.
+
+## Структура проєкту
+
+- src/components — UI-компоненти
+- src/pages — сторінки застосунку
+- src/api — інтеграція з API NHTSA
+- src/hooks — кастомні хуки
+- src/types — типи даних
+
+Якщо API повертає повідомлення або помилку, воно відображається у користувацькому інтерфейсі для кращої взаємодії з користувачем.
